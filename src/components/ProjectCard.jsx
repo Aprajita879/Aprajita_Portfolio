@@ -1,4 +1,4 @@
-import { ExternalLink, FolderGit2, Github } from 'lucide-react';
+import { ExternalLink, FolderGit2, Github, Terminal } from 'lucide-react';
 
 export function ProjectCard({ project }) {
   return (
@@ -35,7 +35,7 @@ export function ProjectCard({ project }) {
             <span>GitHub</span>
           </a>
 
-          {project.liveUrl && (
+          {project.liveUrl ? (
             <a
               href={project.liveUrl}
               target="_blank"
@@ -45,10 +45,14 @@ export function ProjectCard({ project }) {
               <ExternalLink size={16} />
               <span>Live Demo</span>
             </a>
+          ) : (
+            <span className="project-status-pill" title="Python CLI / Engine repository">
+              <Terminal size={14} aria-hidden="true" />
+              <span>Python Engine (CLI)</span>
+            </span>
           )}
         </div>
       </div>
     </article>
   );
 }
-

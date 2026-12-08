@@ -16,13 +16,11 @@ export const profile = {
     linkedin: 'https://linkedin.com/in/aprajita-chaturvedi-a3a9a63a2',
     leetcode: 'https://leetcode.com/u/ahze74F7ed',
   },
-  // Set resumeAvailable to true and place your PDF inside public/ when ready.
+  // Resume PDF served directly from public/Aprajita_Chaturvedi_Resume.pdf
   resume: {
-    available: false,
+    available: true,
     url: '/Aprajita_Chaturvedi_Resume.pdf',
     fileName: 'Aprajita_Chaturvedi_Resume.pdf',
-    placeholderMessage:
-      'Resume download is currently a placeholder and will be added soon. Feel free to connect via email or LinkedIn in the meantime.',
   },
 };
 

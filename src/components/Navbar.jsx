@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { navLinks, profile } from '../data/profile';
 
-export function Navbar({ onResumeClick }) {
+export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('#home');
@@ -11,7 +11,15 @@ export function Navbar({ onResumeClick }) {
     const onScroll = () => {
       setScrolled(window.scrollY > 18);
 
-      const scrollPos = window.scrollY + 130;
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveId('#contact');
+        return;
+      }
+
+      const scrollPos = window.scrollY + 140;
       for (let i = navLinks.length - 1; i >= 0; i -= 1) {
         const target = document.querySelector(navLinks[i].href);
         if (target && target.offsetTop <= scrollPos) {
@@ -21,9 +29,19 @@ export function Navbar({ onResumeClick }) {
       }
     };
 
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   const handleLinkClick = () => {
@@ -52,14 +70,14 @@ export function Navbar({ onResumeClick }) {
           </nav>
 
           <div className="nav-actions">
-            <button
-              type="button"
+            <a
+              href={profile.resume.url}
+              download={profile.resume.fileName}
               className="btn btn-ghost"
-              onClick={onResumeClick}
             >
               <Download size={16} />
-              <span>Resume</span>
-            </button>
+              <span>Resume PDF</span>
+            </a>
 
             <button
               type="button"
@@ -80,27 +98,24 @@ export function Navbar({ onResumeClick }) {
             <a
               key={link.href}
               href={link.href}
-              className="mobile-nav-link"
+              className={`mobile-nav-link ${activeId === link.href ? 'active' : ''}`}
               onClick={handleLinkClick}
             >
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
+          <a
+            href={profile.resume.url}
+            download={profile.resume.fileName}
             className="btn btn-ghost"
             style={{ marginTop: '0.5rem', justifyContent: 'center' }}
-            onClick={() => {
-              setMenuOpen(false);
-              onResumeClick();
-            }}
+            onClick={handleLinkClick}
           >
             <Download size={16} />
-            <span>Download Resume</span>
-          </button>
+            <span>Download Resume (PDF)</span>
+          </a>
         </nav>
       )}
     </>
   );
 }
-

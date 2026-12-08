@@ -1,9 +1,31 @@
-import { ArrowUpRight, Code, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  Code,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { profile } from '../data/profile';
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const contactChannels = [
     {
       id: 'email',
@@ -57,6 +79,22 @@ export function Contact() {
               <p>
                 Whether you are a recruiter looking for a motivated MCA student or a developer interested in collaborating on Python or React projects, feel free to reach out directly via email or connect on LinkedIn and GitHub.
               </p>
+
+              <div className="contact-actions-row">
+                <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                  <Mail size={16} />
+                  <span>Send Email</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="btn btn-secondary"
+                >
+                  {copied ? <Check size={16} /> : <Copy size={16} />}
+                  <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
+                </button>
+              </div>
+
               <div className="contact-location">
                 <MapPin size={17} aria-hidden="true" />
                 <span>{profile.location}</span>
@@ -94,4 +132,3 @@ export function Contact() {
     </section>
   );
 }
-

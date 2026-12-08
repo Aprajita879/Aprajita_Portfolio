@@ -1,10 +1,10 @@
 import { ArrowRight, Code, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 
-export function Hero({ onResumeClick }) {
+export function Hero() {
   return (
     <section id="home" className="hero-section">
-      <div className="container">
+      <div className="container hero-grid">
         <div className="hero-content">
           <div className="hero-badge">
             <span className="hero-badge-dot" aria-hidden="true" />
@@ -26,14 +26,14 @@ export function Hero({ onResumeClick }) {
               <span>Contact Me</span>
             </a>
 
-            <button
-              type="button"
+            <a
+              href={profile.resume.url}
+              download={profile.resume.fileName}
               className="btn btn-secondary"
-              onClick={onResumeClick}
             >
               <Download size={17} />
-              <span>Resume</span>
-            </button>
+              <span>Resume PDF</span>
+            </a>
           </div>
 
           <div className="hero-socials">
@@ -68,8 +68,51 @@ export function Hero({ onResumeClick }) {
             </a>
           </div>
         </div>
+
+        <aside className="hero-card-wrap" aria-label="Developer Summary Card">
+          <div className="hero-card-glow" aria-hidden="true" />
+          <div className="glass-card hero-code-card">
+            <div className="code-card-header">
+              <div className="code-dots" aria-hidden="true">
+                <span className="code-dot dot-red" />
+                <span className="code-dot dot-amber" />
+                <span className="code-dot dot-green" />
+              </div>
+              <span className="code-filename">developer.profile.js</span>
+            </div>
+
+            <pre className="code-card-body">
+              <code>
+                <span className="tok-kw">const</span>{' '}
+                <span className="tok-var">developer</span> = {'{\n'}
+                {'  '}
+                <span className="tok-key">name</span>:{' '}
+                <span className="tok-str">&quot;Aprajita Chaturvedi&quot;</span>,{'\n'}
+                {'  '}
+                <span className="tok-key">degree</span>:{' '}
+                <span className="tok-str">&quot;MCA (CGPA 8.17, Exp. 2027)&quot;</span>,{'\n'}
+                {'  '}
+                <span className="tok-key">graduation</span>:{' '}
+                <span className="tok-str">&quot;BCA (78%, 2025)&quot;</span>,{'\n'}
+                {'  '}
+                <span className="tok-key">location</span>:{' '}
+                <span className="tok-str">&quot;Ghaziabad, UP, India&quot;</span>,{'\n'}
+                {'  '}
+                <span className="tok-key">coreStack</span>: [
+                <span className="tok-str">&quot;Python&quot;</span>,{' '}
+                <span className="tok-str">&quot;JavaScript&quot;</span>,{' '}
+                <span className="tok-str">&quot;React&quot;</span>,{' '}
+                <span className="tok-str">&quot;SQL&quot;</span>],{'\n'}
+                {'  '}
+                <span className="tok-key">interests</span>: [
+                <span className="tok-str">&quot;Full-Stack Web&quot;</span>,{' '}
+                <span className="tok-str">&quot;DBMS&quot;</span>]{'\n'}
+                {'}'};
+              </code>
+            </pre>
+          </div>
+        </aside>
       </div>
     </section>
   );
 }
-

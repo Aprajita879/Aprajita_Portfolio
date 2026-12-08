@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { FileText, X } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { profile } from './data/profile';
 import { About } from './sections/About';
 import { Certifications } from './sections/Certifications';
 import { Contact } from './sections/Contact';
@@ -12,40 +11,42 @@ import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
 
 export function App() {
-  const [resumeToastOpen, setResumeToastOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    if (!resumeToastOpen) return undefined;
-    const timer = window.setTimeout(() => setResumeToastOpen(false), 5000);
-    return () => window.clearTimeout(timer);
-  }, [resumeToastOpen]);
+    const onScroll = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
+      setShowBackToTop(window.scrollY > 420);
+    };
 
-  const handleResumeClick = () => {
-    if (profile.resume.available) {
-      const link = document.createElement('a');
-      link.href = profile.resume.url;
-      link.download = profile.resume.fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return;
-    }
-
-    setResumeToastOpen(true);
-  };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div className="app-shell">
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div
+          className="scroll-progress-bar"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       <div className="ambient-bg" aria-hidden="true">
         <div className="ambient-orb ambient-orb-purple" />
         <div className="ambient-orb ambient-orb-blue" />
         <div className="ambient-grid" />
       </div>
 
-      <Navbar onResumeClick={handleResumeClick} />
+      <Navbar />
 
       <main>
-        <Hero onResumeClick={handleResumeClick} />
+        <Hero />
         <About />
         <Skills />
         <Projects />
@@ -56,23 +57,18 @@ export function App() {
 
       <Footer />
 
-      {resumeToastOpen && (
-        <div className="toast-banner" role="status" aria-live="polite">
-          <FileText size={18} style={{ color: '#a5b4fc', flexShrink: 0, marginTop: 2 }} />
-          <p style={{ flex: 1, lineHeight: 1.5 }}>{profile.resume.placeholderMessage}</p>
-          <button
-            type="button"
-            onClick={() => setResumeToastOpen(false)}
-            aria-label="Dismiss notification"
-            style={{ color: '#94a3b8', padding: 2 }}
-          >
-            <X size={16} />
-          </button>
-        </div>
+      {showBackToTop && (
+        <a
+          href="#home"
+          className="back-to-top"
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <ArrowUp size={18} />
+        </a>
       )}
     </div>
   );
 }
 
 export default App;
-
